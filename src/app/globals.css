@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0c0c0c;
+  --foreground: #e8e8e8;
+  --font-display: "Bebas Neue", "Arial Narrow", Arial, sans-serif;
+  --font-hud: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --void: #0c0c0c;
+  --surface-0: #141414;
+  --surface-1: #1a1a1a;
+  --surface-2: #222222;
+  --panel: #121212;
+  --panel-border: #333333;
+  --panel-border-strong: #555555;
+
+  --gold: #f5c518;
+  --gold-soft: #ffe566;
+  --red: #e04545;
+  --red-soft: #ff7070;
+  --green: #3ecf8e;
+  --cyan: #6ec4e8;
+  --purple: #9b7fd4;
+  --pink: #e86eb0;
+
+  --gradient-hero: linear-gradient(
+    180deg,
+    #1a1520 0%,
+    #0c0c0c 55%,
+    #080808 100%
+  );
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-void: var(--void);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-green: var(--green);
+  --color-cyan: var(--cyan);
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+  --font-display: var(--font-display);
+  --font-hud: var(--font-hud);
+  --font-body: var(--font-body);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* Solid HUD panels — no glassmorphism */
+.hud-panel {
+  background: var(--panel);
+  border: 2px solid var(--panel-border);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.hud-panel-strong {
+  background: #0a0a0a;
+  border: 2px solid var(--panel-border-strong);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Legacy aliases — migrate away from glass */
+.glass-panel {
+  background: var(--panel);
+  border: 2px solid var(--panel-border);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-panel-strong {
+  background: #0a0a0a;
+  border: 2px solid var(--panel-border-strong);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+}
+
+.text-gradient-gold {
+  color: var(--gold);
+}
+
+@keyframes breakingIn {
+  from {
+    transform: translateX(-50%) translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlide {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes comboPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) translateY(-12px);
+  }
+}
+
+@keyframes cardPop {
+  0% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes stripeGrow {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 70%;
+  }
+}
+
+@keyframes moneyFloat {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scanlineDrift {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: 120px;
+  }
+}

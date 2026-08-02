@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>GRAND SINGAPORE: Fine City</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦁</text></svg>">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="hud">
+      <div id="hud-top">
+        <div id="score-box">
+          <span class="label">KIASU POINTS</span>
+          <span id="score-value">0</span>
+          <span id="respect-value">RESPECT +0</span>
+        </div>
+        <div id="stars-box">
+          <span class="label">AUNTIE DISAPPROVAL</span>
+          <div id="stars"></div>
+        </div>
+      </div>
+
+      <div id="phase-badge"></div>
+
+      <div id="objective-box">
+        <div id="objective-title"></div>
+        <div id="objective-text"></div>
+      </div>
+
+      <div id="objective-toast" class="hidden">
+        <div class="toast-label">OBJECTIVE UPDATED</div>
+        <div id="objective-toast-text"></div>
+      </div>
+
+      <div id="combo-banner" class="hidden"></div>
+
+      <div id="hud-bottom">
+        <div id="radio-ticker"><span id="radio-text"></span></div>
+      </div>
+    </div>
+
+    <div id="popup-layer"></div>
+
+    <div id="breaking-news" class="hidden"></div>
+
+    <div id="dialogue-screen" class="hidden">
+      <div id="dialogue-portrait">🗣️</div>
+      <div id="dialogue-box">
+        <div id="dialogue-name"></div>
+        <div id="dialogue-text"></div>
+        <div id="dialogue-prompt">PRESS SPACE TO CONTINUE</div>
+      </div>
+    </div>
+
+    <div id="mission-card" class="hidden">
+      <div class="stripe"></div>
+      <div id="mission-card-kicker">MISSION START</div>
+      <div id="mission-card-title"></div>
+      <div id="mission-card-sub"></div>
+      <div class="stripe"></div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+      <div id="result-title"></div>
+      <div id="result-stats"></div>
+      <div id="result-reward"></div>
+      <div id="result-hint">PRESS SPACE TO CONTINUE</div>
+    </div>
+
+    <div id="title-screen">
+      <div id="title-badge">FINE CITY™</div>
+      <h1 id="title-main">GRAND<br/>SINGAPORE</h1>
+      <div id="title-sub">every crime is a harmless inconvenience</div>
+      <div id="title-prompt">PRESS SPACE TO START</div>
+      <div id="title-footer">rated K for KIASU &nbsp;•&nbsp; contains scenes of queueing</div>
+    </div>
+
+    <div id="pause-hint">WASD / ARROWS to move &nbsp;•&nbsp; SPACE to interact &nbsp;•&nbsp; ESC to pause</div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
